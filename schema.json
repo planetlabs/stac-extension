@@ -374,6 +374,45 @@
                 }
               },
               {
+                "title": "PelicanScene",
+                "if": {
+                  "$ref": "#/definitions/types/PelicanScene"
+                },
+                "then": {
+                  "required": [
+                    "pl:pixel_resolution",
+                    "pl:quality_category",
+                    "gsd"
+                  ],
+                  "properties": {
+                    "pl:item_type": {
+                      "$ref": "#/definitions/fields/pl:item_type"
+                    },
+                    "pl:pixel_resolution": {
+                      "$ref": "#/definitions/fields/pl:pixel_resolution"
+                    },
+                    "pl:publishing_stage": {
+                      "$ref": "#/definitions/fields/pl:publishing_stage"
+                    },
+                    "pl:quality_category": {
+                      "$ref": "#/definitions/fields/pl:quality_category"
+                    },
+                    "pl:strip_id": {
+                      "$ref": "#/definitions/fields/pl:strip_id"
+                    },
+                    "pl:ground_control": {
+                      "$ref": "#/definitions/fields/pl:ground_control"
+                    },
+                    "pl:supported_assets": {
+                      "$ref": "#/definitions/fields/pl:supported_assets"
+                    },
+                    "pl:clear_percent": {
+                      "$ref": "#/definitions/fields/pl:clear_percent"
+                    }
+                  }
+                }
+              },
+              {
                 "title": "REOrthoTile",
                 "if": {
                   "$ref": "#/definitions/types/REOrthoTile"
@@ -708,6 +747,78 @@
                     "$ref": "#/definitions/types/SkySatVideo"
                   }
                 }
+              },
+              {
+                "title": "TanagerMethane",
+                "if": {
+                  "$ref": "#/definitions/types/TanagerMethane"
+                },
+                "then": {
+                  "required": [
+                    "pl:pixel_resolution",
+                    "pl:quality_category",
+                    "gsd"
+                  ],
+                  "properties": {
+                    "pl:item_type": {
+                      "$ref": "#/definitions/fields/pl:item_type"
+                    },
+                    "pl:pixel_resolution": {
+                      "$ref": "#/definitions/fields/pl:pixel_resolution"
+                    },
+                    "pl:publishing_stage": {
+                      "$ref": "#/definitions/fields/pl:publishing_stage"
+                    },
+                    "pl:quality_category": {
+                      "$ref": "#/definitions/fields/pl:quality_category"
+                    },
+                    "pl:strip_id": {
+                      "$ref": "#/definitions/fields/pl:strip_id"
+                    },
+                    "pl:ground_control": {
+                      "$ref": "#/definitions/fields/pl:ground_control"
+                    },
+                    "pl:supported_assets": {
+                      "$ref": "#/definitions/fields/pl:supported_assets"
+                    }
+                  }
+                }
+              },
+              {
+                "title": "TanagerScene",
+                "if": {
+                  "$ref": "#/definitions/types/TanagerScene"
+                },
+                "then": {
+                  "required": [
+                    "pl:pixel_resolution",
+                    "pl:quality_category",
+                    "gsd"
+                  ],
+                  "properties": {
+                    "pl:item_type": {
+                      "$ref": "#/definitions/fields/pl:item_type"
+                    },
+                    "pl:pixel_resolution": {
+                      "$ref": "#/definitions/fields/pl:pixel_resolution"
+                    },
+                    "pl:publishing_stage": {
+                      "$ref": "#/definitions/fields/pl:publishing_stage"
+                    },
+                    "pl:quality_category": {
+                      "$ref": "#/definitions/fields/pl:quality_category"
+                    },
+                    "pl:strip_id": {
+                      "$ref": "#/definitions/fields/pl:strip_id"
+                    },
+                    "pl:ground_control": {
+                      "$ref": "#/definitions/fields/pl:ground_control"
+                    },
+                    "pl:supported_assets": {
+                      "$ref": "#/definitions/fields/pl:supported_assets"
+                    }
+                  }
+                }
               }
             ]
           },
@@ -1031,6 +1142,13 @@
           }
         }
       },
+      "PelicanScene": {
+        "properties": {
+          "pl:item_type": {
+            "const": "PelicanScene"
+          }
+        }
+      },
       "REOrthoTile": {
         "properties": {
           "pl:item_type": {
@@ -1077,6 +1195,20 @@
         "properties": {
           "pl:item_type": {
             "const": "SkySatVideo"
+          }
+        }
+      },
+      "TanagerMethane": {
+        "properties": {
+          "pl:item_type": {
+            "const": "TanagerMethane"
+          }
+        }
+      },
+      "TanagerScene": {
+        "properties": {
+          "pl:item_type": {
+            "const": "TanagerScene"
           }
         }
       }
@@ -1181,21 +1313,24 @@
         "type": "string",
         "enum": [
           "Landsat8L1G",
-          "PSOrthoTile",
-          "PSScene",
-          "PSScene3Band",
-          "PSScene4Band",
           "MOD09GA",
           "MOD09GQ",
           "MYD09GA",
           "MYD09GQ",
+          "PSOrthoTile",
+          "PSScene",
+          "PSScene3Band",
+          "PSScene4Band",
+          "PelicanScene",
           "REOrthoTile",
           "REScene",
           "Sentinel1",
           "Sentinel2L1C",
           "SkySatCollect",
           "SkySatScene",
-          "SkySatVideo"
+          "SkySatVideo",
+          "TanagerMethane",
+          "TanagerScene"
         ]
       },
       "pl:pixel_resolution": {
@@ -1220,6 +1355,14 @@
       "pl:strip_id": {
         "type": "string",
         "minLength": 1
+      },
+      "pl:supported_assets": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
       }
     }
   }

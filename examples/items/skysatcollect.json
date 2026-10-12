@@ -14,7 +14,7 @@
     "view:azimuth": 150.3,
     "view:sun_azimuth": 140,
     "view:sun_elevation": 44.5,
-    "proj:epsg": 32652,
+    "proj:code": "EPSG:32652",
     "pl:clear_percent": 100,
     "pl:ground_control_ratio": 0.99,
     "pl:item_type": "SkySatCollect",
@@ -22,7 +22,6 @@
     "pl:publishing_stage": "finalized",
     "pl:quality_category": "standard",
     "pl:strip_id": "s4_20221003T011846Z",
-    "published": "2022-10-03T03:16:44Z",
     "datetime": "2022-10-03T01:18:46.562000Z"
   },
   "links": [
@@ -643,7 +642,7 @@
     "https://planetlabs.github.io/stac-extension/{{version}}/schema.json",
     "https://stac-extensions.github.io/eo/v1.1.0/schema.json",
     "https://stac-extensions.github.io/view/v1.0.0/schema.json",
-    "https://stac-extensions.github.io/projection/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.1.0/schema.json",
     "https://stac-extensions.github.io/raster/v1.1.0/schema.json"
   ]
 }

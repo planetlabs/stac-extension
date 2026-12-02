@@ -260,6 +260,9 @@ The allowed asset types can be found here per item type:
   - [`SkySatCollect`](https://developers.planet.com/docs/data/skysatcollect/#available-asset-types)
   - [`SkySatScene`](https://developers.planet.com/docs/data/skysatscene/#available-asset-types)
   - [`SkySatVideo`](https://developers.planet.com/docs/data/skysatvideo/#available-asset-types)
+- Pelican and Tanager:
+  - `PelicanScene`, `TanagerScene` and `TanagerMethane` list theirs in
+    `supported_asset_types` at `https://api.planet.com/data/v1/item-types/{item_type}`
 - Landsat, Sentinel, MODIS
   - These asset types aren't documented as much on the Planet side, but can be explored [here](https://developers.planet.com/apis/orders/product-bundles-reference/) or in the schema
 

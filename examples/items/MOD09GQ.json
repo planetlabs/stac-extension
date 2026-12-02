@@ -21,8 +21,7 @@
     "pl:pixel_resolution": 250,
     "version": "6.0.9",
     "pl:quality_category": "standard",
-    "published": "2023-01-20T03:11:33Z",
-    "proj:epsg": null,
+    "proj:code": null,
     "datetime": "2023-01-06T11:59:59Z"
   },
   "geometry": {
@@ -267,7 +266,7 @@
     "https://stac-extensions.github.io/eo/v1.0.0/schema.json",
     "https://stac-extensions.github.io/view/v1.0.0/schema.json",
     "https://stac-extensions.github.io/raster/v1.1.0/schema.json",
-    "https://stac-extensions.github.io/projection/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.1.0/schema.json",
     "https://stac-extensions.github.io/sat/v1.0.0/schema.json",
     "https://stac-extensions.github.io/version/v1.2.0/schema.json"
   ],

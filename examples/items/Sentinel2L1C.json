@@ -27,8 +27,7 @@
       "L1C_T01LAL_A013225_20180102T222753",
       "GS2A_20180102T222751_013225_N02.06"
     ],
-    "published": "2019-02-22T12:06:26Z",
-    "proj:epsg": null,
+    "proj:code": null,
     "datetime": "2018-01-02T22:27:53.459000Z"
   },
   "geometry": {
@@ -168,7 +167,7 @@
           "full_width_half_max": 0.02
         }
       ],
-      "proj:epsg": 32701,
+      "proj:code": "EPSG:32701",
       "proj:bbox": [
         99960,
         8990200,
@@ -217,7 +216,7 @@
           "full_width_half_max": 0.065
         }
       ],
-      "proj:epsg": 32701,
+      "proj:code": "EPSG:32701",
       "proj:bbox": [
         99960,
         8990200,
@@ -266,7 +265,7 @@
           "full_width_half_max": 0.035
         }
       ],
-      "proj:epsg": 32701,
+      "proj:code": "EPSG:32701",
       "proj:bbox": [
         99960,
         8990200,
@@ -315,7 +314,7 @@
           "full_width_half_max": 0.031
         }
       ],
-      "proj:epsg": 32701,
+      "proj:code": "EPSG:32701",
       "proj:bbox": [
         99960,
         8990200,
@@ -364,7 +363,7 @@
           "full_width_half_max": 0.015
         }
       ],
-      "proj:epsg": 32701,
+      "proj:code": "EPSG:32701",
       "proj:bbox": [
         99960,
         8990200,
@@ -413,7 +412,7 @@
           "full_width_half_max": 0.013
         }
       ],
-      "proj:epsg": 32701,
+      "proj:code": "EPSG:32701",
       "proj:bbox": [
         99960,
         8990200,
@@ -462,7 +461,7 @@
           "full_width_half_max": 0.019
         }
       ],
-      "proj:epsg": 32701,
+      "proj:code": "EPSG:32701",
       "proj:bbox": [
         99960,
         8990200,
@@ -511,7 +510,7 @@
           "full_width_half_max": 0.104
         }
       ],
-      "proj:epsg": 32701,
+      "proj:code": "EPSG:32701",
       "proj:bbox": [
         99960,
         8990200,
@@ -560,7 +559,7 @@
           "full_width_half_max": 0.02
         }
       ],
-      "proj:epsg": 32701,
+      "proj:code": "EPSG:32701",
       "proj:bbox": [
         99960,
         8990200,
@@ -609,7 +608,7 @@
           "full_width_half_max": 0.029
         }
       ],
-      "proj:epsg": 32701,
+      "proj:code": "EPSG:32701",
       "proj:bbox": [
         99960,
         8990200,
@@ -658,7 +657,7 @@
           "full_width_half_max": 0.094
         }
       ],
-      "proj:epsg": 32701,
+      "proj:code": "EPSG:32701",
       "proj:bbox": [
         99960,
         8990200,
@@ -707,7 +706,7 @@
           "full_width_half_max": 0.184
         }
       ],
-      "proj:epsg": 32701,
+      "proj:code": "EPSG:32701",
       "proj:bbox": [
         99960,
         8990200,
@@ -756,7 +755,7 @@
           "full_width_half_max": 0.021
         }
       ],
-      "proj:epsg": 32701,
+      "proj:code": "EPSG:32701",
       "proj:bbox": [
         99960,
         8990200,
@@ -794,7 +793,7 @@
     "https://stac-extensions.github.io/eo/v1.0.0/schema.json",
     "https://stac-extensions.github.io/view/v1.0.0/schema.json",
     "https://stac-extensions.github.io/raster/v1.1.0/schema.json",
-    "https://stac-extensions.github.io/projection/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.1.0/schema.json",
     "https://stac-extensions.github.io/sat/v1.0.0/schema.json",
     "https://stac-extensions.github.io/grid/v1.1.0/schema.json"
   ],

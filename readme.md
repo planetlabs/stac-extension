@@ -19,6 +19,11 @@ The fields defined here are mostly mapped directly from the Item Properties defi
 - RapidEye:
   - [`REOrthoTile`](https://developers.planet.com/docs/data/reorthotile/)
   - [`REScene`](https://developers.planet.com/docs/data/rescene/)
+- Pelican:
+  - `PelicanScene`
+- Tanager:
+  - `TanagerScene`
+  - `TanagerMethane`
 - SkySat:
   - [`SkySatCollect`](https://developers.planet.com/docs/data/skysatcollect/)
   - [`SkySatScene`](https://developers.planet.com/docs/data/skysatscene/)
@@ -79,20 +84,21 @@ The fields in the tables below can be used in these parts of STAC documents:
 | pl:publishing_stage     | string  | Stage of [publishing for an item](https://developers.planet.com/docs/apis/data/items-assets/#item-publishing-lifecycle). Allowed values: `preview`, `standard`, `finalized`. |
 | pl:quality_category     | string  | Metric for image quality. Allowed values: `standard`, `test`. |
 | pl:strip_id             | string  | The unique identifier of the image stripe that the item came from. |
+| pl:supported_assets     | \[string] | The asset types that can be activated and downloaded for this item through the [Data API](https://developers.planet.com/docs/apis/data/items-assets/). These are asset *types*, not hrefs: an asset must be activated before it has a URL. Taken from the top-level `assets` member of a Data API item. Optional: it is not required for any `pl:item_type`. |
 
 **Additional REQUIRED fields per `pl:item_type`:**
 
-| Field Name              | PSOrthoTile | PSScene | REOrthoTile | REScene | SkySatCollect | SkySatScene | SkySatVideo | Landsat8L1G | M(O/Y)D09G(A/Q) | Sentinel1 | Sentinel2L1C |
-| ----------------------- | ----------- | ------- | ----------- | ------- | ------------- | ----------- | ----------- | ----------- | --------------- | --------- | ------------ |
-| pl:black_fill           | ✓ |   | ✓ | ✓ |   |   |   |   | ✓ | ✓ | ✓ |
-| pl:clear_percent        | ✓ | ✓ |   |   | ✓ | ✓ |   |   |   |   |   |
-| pl:grid_cell            | ✓ |   | ✓ |   |   |   |   |   |   |   |   |
-| pl:ground_control       | ✓ | ✓ | ✓ |   |   | ✓ |   |   |   |   |   |
-| pl:ground_control_ratio |   |   |   |   | ✓ |   |   |   |   |   |   |
-| pl:pixel_resolution     | ✓ | ✓ | ✓ |   | ✓ | ✓ |   | ✓ | ✓ |   | ✓ |
-| pl:publishing_stage     | ✓ | ✓ |   |   | ✓ | ✓ | ✓ |   |   |   |   |
-| pl:quality_category     | ✓ | ✓ |   |   | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| pl:strip_id             | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |   |   |   |   |
+| Field Name              | PSOrthoTile | PSScene | REOrthoTile | REScene | SkySatCollect | SkySatScene | SkySatVideo | PelicanScene | TanagerScene | TanagerMethane | Landsat8L1G | M(O/Y)D09G(A/Q) | Sentinel1 | Sentinel2L1C |
+| ----------------------- | ----------- | ------- | ----------- | ------- | ------------- | ----------- | ----------- | ------------ | ------------ | -------------- | ----------- | --------------- | --------- | ------------ |
+| pl:black_fill           | ✓ |   | ✓ | ✓ |   |   |   |   |   |   |   | ✓ | ✓ | ✓ |
+| pl:clear_percent        | ✓ | ✓ |   |   | ✓ | ✓ |   | ✓ |   |   |   |   |   |   |
+| pl:grid_cell            | ✓ |   | ✓ |   |   |   |   |   |   |   |   |   |   |   |
+| pl:ground_control       | ✓ | ✓ | ✓ |   |   | ✓ |   | ✓ | ✓ | ✓ |   |   |   |   |
+| pl:ground_control_ratio |   |   |   |   | ✓ |   |   |   |   |   |   |   |   |   |
+| pl:pixel_resolution     | ✓ | ✓ | ✓ |   | ✓ | ✓ |   | ✓ | ✓ | ✓ | ✓ | ✓ |   | ✓ |
+| pl:publishing_stage     | ✓ | ✓ |   |   | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |   |   |   |   |
+| pl:quality_category     | ✓ | ✓ |   |   | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| pl:strip_id             | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |   |   |   |   |
 
 #### pl:item_type
 
@@ -101,20 +107,38 @@ The following values exist for the Planet Labs satellites:
 - PlanetScope:
   - [`PSOrthoTile`](https://developers.planet.com/docs/data/psorthotile/)
   - [`PSScene`](https://developers.planet.com/docs/data/psscene/)
+  - `PSScene3Band`
+  - `PSScene4Band`
 - RapidEye:
   - [`REOrthoTile`](https://developers.planet.com/docs/data/reorthotile/)
   - [`REScene`](https://developers.planet.com/docs/data/rescene/)
+- Pelican:
+  - `PelicanScene`
+- Tanager:
+  - `TanagerScene`
+  - `TanagerMethane`
 - SkySat:
   - [`SkySatCollect`](https://developers.planet.com/docs/data/skysatcollect/)
   - [`SkySatScene`](https://developers.planet.com/docs/data/skysatscene/)
   - [`SkySatVideo`](https://developers.planet.com/docs/data/skysatvideo/)
 
-The following item types don't come from Planet satellites, but have some support in Planet APIs:
+The following item types don't come from Planet satellites, but had some support in Planet APIs:
 
 - [`Landsat8L1G`](https://developers.planet.com/docs/data/landsat-8/)
 - [`MOD09GA`, `MYD09GA`, `MOD09GQ`, `MYD09GQ`](https://developers.planet.com/apis/orders/product-bundles-reference/)
 - [`Sentinel1`](https://developers.planet.com/apis/orders/product-bundles-reference/)
 - [`Sentinel2L1C`](https://developers.planet.com/docs/data/sentinel2l1c/)
+
+Of the values above, the Data API serves only `PSScene`, `REOrthoTile`, `REScene`,
+`SkySatCollect`, `SkySatScene`, `SkySatVideo`, `PelicanScene`, `TanagerScene` and
+`TanagerMethane`. `PSOrthoTile` and the four third-party groups are retired — the Data API
+rejects them as item types — as are `PSScene3Band` and `PSScene4Band`. All of them remain
+permitted in the `pl:item_type` enum so that STAC Items written while they were live still
+validate.
+
+The enum is informational: the JSON Schema applies its per-item-type requirements only when
+`pl:item_type` matches one of the values above, so an unrecognised value is not rejected, it
+simply has no additional requirements applied to it.
 
 ### Other Extensions and Specifications
 
@@ -236,6 +260,9 @@ The allowed asset types can be found here per item type:
   - [`SkySatCollect`](https://developers.planet.com/docs/data/skysatcollect/#available-asset-types)
   - [`SkySatScene`](https://developers.planet.com/docs/data/skysatscene/#available-asset-types)
   - [`SkySatVideo`](https://developers.planet.com/docs/data/skysatvideo/#available-asset-types)
+- Pelican and Tanager:
+  - `PelicanScene`, `TanagerScene` and `TanagerMethane` list theirs in
+    `supported_asset_types` at `https://api.planet.com/data/v1/item-types/{item_type}`
 - Landsat, Sentinel, MODIS
   - These asset types aren't documented as much on the Planet side, but can be explored [here](https://developers.planet.com/apis/orders/product-bundles-reference/) or in the schema
 
@@ -245,18 +272,18 @@ The [JSON Schema](./schema.json) also provides a full list of all allowed values
 
 Additionally, this extension uses and partially requires additional fields from other specifications/ extensions. The following specifications are relevant here:
 - [STAC Common Metadata](https://github.com/radiantearth/stac-spec/blob/master/item-spec/common-metadata.md)
-- [STAC Projection Extension](https://github.com/stac-extensions/projection) (v1.1.0 or later)
+- [STAC Authentication Extension](https://github.com/stac-extensions/authentication) (v1.1.0 or later)
+- [STAC Projection Extension](https://github.com/stac-extensions/projection) (v2.1.0 or later)
 - [STAC Raster Extension](https://github.com/stac-extensions/raster) (v1.0.0 or later)
-- [STAC Timestamps Extension](https://github.com/stac-extensions/timestamps) (v1.1.0 or later)
 
 For Sentinel1
 - [STAC SAR Extension](https://github.com/stac-extensions/sar) (v1.0.0 or later)
 
 | Field Name   | Type        | Description |
 | ------------ | ----------- | ----------- |
-| published    | string      | **REQUIRED**. Time of data publication as defined in the STAC Timestamps Extension. |
+| created      | string      | **REQUIRED**. Time the item was published by Planet, i.e. the Data API's `published`, as defined in STAC Common Metadata. |
 | updated      | string      | **REQUIRED**. Time of most recent data update as defined in STAC Common Metadata. |
-| proj:espg    | integer     | The EPSG code as defined in the Projection extension. |
+| proj:code    | string      | The CRS code, e.g. `EPSG:32652`, as defined in the Projection extension. `proj:epsg` was removed in projection v2.0.0 and must not be used. |
 | proj:shape   | \[integer\] | The number of rows and cols in the image as defined in the Projection extension. |
 | raster:bands | \[[Raster Band Object](https://github.com/stac-extensions/raster#raster-band-object)] | The bands of the file with a `spatial_resolution`. |
 
@@ -268,8 +295,8 @@ The fields defined in the [Projection extension](https://github.com/stac-extensi
 
 | Field Name                           | PSOrthoTile | PSScene | REOrthoTile | REScene | SkySatCollect | SkySatScene | SkySatVideo | Landsat8L1G | M(O/Y)D09G(A/Q) | Sentinel1 | Sentinel2L1C |
 | ------------------------------------ | ----------- | ------- | ----------- | ------- | ------------- | ----------- | ----------- | ----------- | --------------- | --------- | ------------ |
-| proj:epsg                            | ✓ |   | ✓ |   |   |   |   | ✓ |   | ✓ | ✓ |
-| proj.shape                           | ✓ | ✓ | ✓ | ✓ |   |   |   | ✓ |   | ✓ | ✓ |
+| proj:code                            | ✓ |   | ✓ |   |   |   |   | ✓ |   | ✓ | ✓ |
+| proj:shape                           | ✓ | ✓ | ✓ | ✓ |   |   |   | ✓ |   | ✓ | ✓ |
 | raster:bands\[\*].spatial_resolution | ✓ | ✓ | ✓ |   | ✓ | ✓ |   | ✓ |   |   | ✓ |
 
 *Note: These requirements are not enforced in the JSON Schema yet.*

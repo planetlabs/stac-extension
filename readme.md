@@ -61,6 +61,54 @@ The deprecated item types `PSScene3Band` and `PSScene4Band` are not supported an
     - [Sentinel2L1C Item](examples/items/Sentinel2L1C.json)
 - [JSON Schema](./schema.json)
 
+## Generic alternatives to the `pl:` fields
+
+Most of this extension predates the generic extensions that now cover the same
+ground. Where a generic field exists it is the better choice: it is understood
+by tools that have never heard of Planet, and it keeps one concept from having
+two spellings across the STAC ecosystem. The `pl:` fields are not removed — items
+already written with them stay valid — but new producers should prefer the
+right-hand column.
+
+| This extension | Generic alternative | Defined in |
+| -------------- | ------------------- | ---------- |
+| `pl:item_type` | `product:type` | [Product v1.1.0](https://github.com/stac-extensions/product) |
+| `pl:quality_category` | `product:quality_status` | [Product v1.1.0](https://github.com/stac-extensions/product) |
+| `pl:strip_id` | `instrument:datatake_id` | [Instruments v0.2.0](https://github.com/stac-extensions/instruments) |
+| `pl:grid_cell` | `grid:code` | [Grid v1.1.0](https://github.com/stac-extensions/grid) |
+| `pl:pixel_resolution` | `raster:spatial_resolution` | [Raster v2.0.0](https://github.com/stac-extensions/raster) |
+| `pl:clear_percent` | `statistics`, e.g. `statistics.clear` | [STAC Common Metadata](https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#statistics-object) |
+| `pl:black_fill` | `statistics`, e.g. `statistics.black_fill` | [STAC Common Metadata](https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#statistics-object) |
+
+Notes on the ones that are not a straight rename:
+
+- **`pl:quality_category` → `product:quality_status`** also changes the values.
+  `product:quality_status` is `nominal` or `degraded`, so `standard` becomes
+  `nominal` and `test` becomes `degraded`.
+- **`pl:pixel_resolution` → `raster:spatial_resolution`** carries the same
+  number. The resolution is also implicit in `proj:transform`, whose first and
+  fifth elements are the pixel size, so an Item that already has a transform is
+  not obliged to state it twice.
+- **`pl:clear_percent` and `pl:black_fill` have no dedicated generic field.**
+  The Statistics Object is the place for them: it documents `minimum`,
+  `maximum`, `mean` and friends, but says explicitly that "the object can also
+  be extended with other statistical sizes that are not listed below ... such as
+  vegetation cover, land cover". Note that `black_fill` is a 0 - 1 ratio in
+  Planet's own output, not the 0 - 100 percentage this extension's table claims.
+- **`pl:grid_cell` → `grid:code`** needs a prefixed code rather than the bare
+  identifier. The Grid extension documents two Planet grids:
+  - **Mosaic quads**, `PLQ-L{level}-{size}-{x}E-{y}N`, for example
+    `PLQ-L15-4096-1107E-1360N`. Merged, and in Grid v1.1.0.
+  - **Ortho tiles**, `PLOT-{zone}{row}{column}`, for example `PLOT-3159121`,
+    which is the one `pl:grid_cell` maps onto for `PSOrthoTile` and
+    `REOrthoTile`. This is still an open pull request
+    ([stac-extensions/grid#20](https://github.com/stac-extensions/grid/pull/20)),
+    so pin a version only once it lands. Single-digit UTM zones are zero-padded,
+    so a zone 5 tile is `PLOT-0547904`.
+
+`pl:ground_control`, `pl:ground_control_ratio`, `pl:publishing_stage` and
+`pl:supported_assets` have no generic equivalent today and stay as they are.
+
 ## Item Properties Fields
 
 The fields in the tables below can be used in these parts of STAC documents:
